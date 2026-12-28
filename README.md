@@ -1,47 +1,46 @@
+
 # Chemistry Fun
 
-Making chemistry fun to learn. A browser based chemistry learning game built with React, Vite, TypeScript, and Tailwind CSS. It runs without a backend and includes English and Indonesian lessons, interactive visual models, exam practice, curriculum specific topic trees, and local progress export/import.
+A browser-based chemistry learning lab built for **ConstructEd 2026** focused on conceptual clarity over rote answer-matching.
 
-## Run locally
+- **Live prototype:** https://chemistry-fun.vercel.app/
+- **Repository:** https://github.com/Anin-mar/ChemistryFun
+- **Deadline context:** Submitted for ConstructEd 2026 (Dec 29, 2026 @ 12:45 PM GMT+7)
 
-```sh
+## Inspiration & Educational Problem
+
+Students often chase high grades or memorized formulas while still missing foundational chemistry intuition. Chemistry Fun explores a multi-curriculum, bilingual learning space (English and Bahasa Indonesia) with mode toggles (guided visuals and exam practice) and curriculum-namespaced progress tracking.
+
+## What Works Right Now (Honest Scope)
+
+- **UI & navigation:** Curriculum switcher (Cambridge IGCSE/AS, Kurikulum Merdeka, AP Chemistry, IB Chemistry), grade/semester selectors, EN/ID toggle, and local progress export/import (`masteryStorage.ts`).
+- **Starter content status:** This snapshot is an early **v1 prototype**. Topic placements, visuals, and practice banks are still being verified and expanded—several branches currently act as structured starter shells rather than complete syllabi.
+
+## Process & AI Disclosure
+
+ConstructEd 2026 encourages transparent disclosure of AI assistants and coding agents. This prototype was built with AI coding assistance (including Codex and browser-based iteration) for scaffolding and UI experiments, paired with manual review of the curriculum framing and honest scope notes.
+
+## Repository Layout (Current Snapshot)
+
+Files are currently stored flat at the repository root:
+- `App.tsx`, `main.tsx`, `index.html`, `vite.config.ts`
+- `schema.ts` — shared TypeScript types
+- `merdeka.ts` — Kurikulum Merdeka starter data
+- `stubs.ts` — starter shells for additional curricula
+- `masteryStorage.ts` — progress persistence and JSON import/export
+- `styles.css`, `game-ui.css`, `visual-motion.css`, `index-BbIM5nxu.css`, `index-DdqXSM2b.js`
+
+## Challenges & Future Plans
+
+- **Current limitations:** Workspace/deploy friction kept the live site and repo snapshot slightly out of sync during the final sprint, and full question verification across all four curricula remains pending.
+- **Next steps:** Verify grade/semester mappings with educators, replace starter shells with checked concept visuals and diagnostic misconception feedback, and consolidate build artifacts cleanly.
+
+## Local Development
+
+```bash
 pnpm install
 pnpm dev
-```
-
-`pnpm build` creates the static site in `dist/`; `pnpm preview` serves that build locally.
-
-## Curriculum content and scope
-
-Curricula live under `src/data/curricula/`. `schema.ts` defines the shared strict TypeScript types. `merdeka.ts` contains bilingual, playable starter lessons for grades 10–12. `stubs.ts` supplies distinct topic trees for AP, IB, and Cambridge; these are intentionally not playable yet.
-
-The Merdeka topic families are playable examples, and every current grade/semester placement and quiz is marked **starter** until it has been checked against the supplied syllabus and reviewed by a chemistry educator. AP, IB, and Cambridge currently show distinct, unplayable topic-tree starter placeholders. This makes the curriculum switcher and progress separation usable while avoiding a claim that placeholder questions match a school's course. Before marking any item verified, check its official syllabus edition and learning objective, confirm grade/semester placement, and review its explanation and answer key. Update `scope` only after that review; keep `Curriculum.note` explicit about remaining starter items.
-
-To add a playable level, add a `TopicNode` with bilingual title, description, visual spec, prerequisites, difficulty, and translated questions. Keep chemical notation unchanged across languages. Use one of the supported visual kinds (`balance`, `shell`, `energy`, `moles`, `ph`) or extend `Visual` in `src/App.tsx` with an accessible model. Each answer should carry a misconception tag so incorrect responses can give a targeted hint.
-
-Progress is stored in localStorage under a curriculum specific key and a composite `curriculumId:grade:topicId` record key. Exports include their curriculum ID; imports reject mismatched curriculum data.
-
-## Deploy
-
-### GitHub Pages
-
-Enable GitHub Actions in the repository’s **Settings → Pages** and select **GitHub Actions** as the build source. The included `.github/workflows/deploy-pages.yml` runs these build commands on pushes to `main` and deploys `dist/`:
-
-```sh
-pnpm install --frozen-lockfile
 pnpm build
-```
+pnpm preview
 
-For a manual Vercel deployment, run:
-
-```sh
-pnpm install --frozen-lockfile
-pnpm build
-pnpm dlx vercel --prod
-```
-
-Vercel uses `dist` as the output directory. The Vite config uses relative asset paths (`base: './'`) so GitHub project pages work under a repository subpath.
-
-### Vercel
-
-Import the repository in Vercel. Use `pnpm build` as the build command and `dist` as the output directory. No environment variables or backend services are required.
+- **Tools & stack:** React, Vite, TypeScript, Tailwind CSS, Vercel (hosting), GitHub (source/snapshot), plus OpenAI Codex and Gemini AI assistance for scaffolding and iteration.
