@@ -44,4 +44,4 @@ pnpm dev
 pnpm build
 pnpm preview
 
-- **Tools & stack:** React, Vite, TypeScript, Tailwind CSS, Vercel (hosting), GitHub (source/snapshot), plus OpenAI Codex and Gemini AI assistance for scaffolding and iteration.
+**Tools & stack:** React, Vite, TypeScript, Tailwind CSS, Vercel (hosting), GitHub (source/snapshot), plus OpenAI Codex and Gemini AI assistance for scaffolding and iteration.
