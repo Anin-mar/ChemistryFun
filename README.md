@@ -1,6 +1,7 @@
 
 # Chemistry Fun
 
+Bilingual, multi-curriculum chemistry learning lab prototype with guided visuals, progress export/import, and honest starter-scope framing.
 A browser-based chemistry learning lab built for **ConstructEd 2026** focused on conceptual clarity over rote answer-matching.
 
 - **Live prototype:** https://chemistry-fun.vercel.app/
